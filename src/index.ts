@@ -723,7 +723,12 @@ class JSIS {
           commit = String(value)
           break
         case 'integer':
-          commit = typeof value === 'string' ? parseInt(value) : undefined
+          commit =
+            typeof value === 'number'
+              ? Math.trunc(value)
+              : typeof value === 'string'
+                ? parseInt(value)
+                : undefined
           break
         case 'float':
           commit =

@@ -15,7 +15,14 @@ describe('Scope::Row Operations', () => {
   const { rom, schema } = JSIS.create(4, ...mockSchema)
 
   let updateCount = 0
-  const scope = JSIS.scope<{ firstname: string; score: number }>(
+  const scope = JSIS.scope<{
+    firstname: string
+    score: number
+    lastname: string
+    age: number
+    subscribed: boolean
+    followers: number
+  }>(
     schema,
     rom,
     (key, value, previousValue) => {
@@ -57,6 +64,22 @@ describe('Scope::Row Operations', () => {
     scope.row(3).score = 2.0
     scope.row(3).score = 2.0
     assert.equal(updateCount === before + 1, true)
+  })
+
+  it('Scope writes a plain number to an integer field', () => {
+    const before = updateCount
+    const row = scope.row(2)
+    row.age = 30
+    assert.equal(row.age, 30)
+    assert.equal(updateCount > before, true)
+  })
+
+  it('Scope accumulates across multiple integer fields', () => {
+    const row = scope.row(1)
+    row.age = 42
+    row.followers = 108
+    assert.equal(row.age, 42)
+    assert.equal(row.followers, 108)
   })
 })
 

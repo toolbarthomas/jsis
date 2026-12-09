@@ -138,9 +138,14 @@ describe('Features::Normalize', () => {
     assert.equal(result > 0, true)
   })
 
-  it('Normalize number to integer returns undefined (type mismatch)', () => {
+  it('Normalize number to integer', () => {
     const result = JSIS.normalize('intval', 42, schema)
-    assert.equal(result, undefined)
+    assert.equal(result, 42)
+  })
+
+  it('Normalize truncates a fractional number to integer', () => {
+    const result = JSIS.normalize('intval', 42.9, schema)
+    assert.equal(result, 42)
   })
 
   it('Normalize coerces number to string', () => {
