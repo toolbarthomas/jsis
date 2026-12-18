@@ -21,7 +21,8 @@
     "./src/types.d.ts",
     "./tests/",
     "./node/",
-    "./tsconfig.json"
+    "./tsconfig.json",
+    "./tsconfig.build.json"
   ],
   "scripts": {
     "build": "node ./node/build.mjs --minify && node ./node/build.mjs && npm run build:types",
